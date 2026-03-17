@@ -50,6 +50,7 @@ export default function App() {
   const [manual, setManual] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [reportData, setReportData] = useState({ type: '', location: '' });
+  const [selectedIncidentId, setSelectedIncidentId] = useState<string | null>(null);
 
   const handleGenerateManual = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,12 +164,25 @@ export default function App() {
               
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2 glass-card h-[500px] relative overflow-hidden">
-                  <FireMap incidents={MOCK_INCIDENTS} />
+                  <FireMap
+                    incidents={MOCK_INCIDENTS}
+                    selectedId={selectedIncidentId}
+                    onSelect={setSelectedIncidentId}
+                  />
                 </div>
                 
                 <div className="space-y-4 overflow-y-auto max-h-[500px]">
                   {MOCK_INCIDENTS.map(incident => (
-                    <div key={incident.id} className="glass-card p-4 hover:border-brand-orange/30 transition-colors cursor-pointer">
+                    <div
+                      key={incident.id}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setSelectedIncidentId(incident.id)}
+                      onKeyDown={(e) => e.key === 'Enter' && setSelectedIncidentId(incident.id)}
+                      className={`glass-card p-4 hover:border-brand-orange/30 transition-colors cursor-pointer ${
+                        selectedIncidentId === incident.id ? 'ring-2 ring-brand-orange border-brand-orange' : ''
+                      }`}
+                    >
                       <div className="flex justify-between items-start mb-2">
                         <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
                           incident.status === 'active' ? 'bg-red-500 text-white' : 

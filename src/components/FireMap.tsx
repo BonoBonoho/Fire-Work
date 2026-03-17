@@ -55,6 +55,17 @@ function FitBounds({ incidents }: { incidents: FireIncident[] }) {
   return null;
 }
 
+function FlyToSelected({ incidents, selectedId }: { incidents: FireIncident[]; selectedId?: string | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!selectedId || incidents.length === 0) return;
+    const incident = incidents.find((i) => i.id === selectedId);
+    if (!incident) return;
+    map.flyTo([incident.lat, incident.lng], 15, { duration: 0.8 });
+  }, [map, incidents, selectedId]);
+  return null;
+}
+
 export default function FireMap({ incidents, selectedId, onSelect }: FireMapProps) {
   const center: [number, number] = incidents.length
     ? [incidents[0].lat, incidents[0].lng]
@@ -73,6 +84,7 @@ export default function FireMap({ incidents, selectedId, onSelect }: FireMapProp
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {incidents.length > 0 && <FitBounds incidents={incidents} />}
+        {incidents.length > 0 && selectedId && <FlyToSelected incidents={incidents} selectedId={selectedId} />}
         {incidents.map((inc) => (
           <Marker
             key={inc.id}
