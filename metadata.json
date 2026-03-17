@@ -1,0 +1,7 @@
+{
+  "name": "Fire Walk (파이어워크)",
+  "description": "LBS 기술 기반 실시간 화재 정보 수집 및 화재 복구 매칭 플랫폼",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
