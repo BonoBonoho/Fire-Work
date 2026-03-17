@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @theme {
   --color-brand-orange: #FF6321;
@@ -24,4 +25,20 @@
 
 .btn-secondary {
   @apply bg-brand-navy text-white px-6 py-3 rounded-xl font-semibold transition-all hover:bg-brand-navy/90 active:scale-95 shadow-md;
+}
+
+/* Leaflet 지도 컨테이너 */
+.leaflet-container-custom .leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+.leaflet-container-custom .leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.fire-marker {
+  background: transparent !important;
+  border: none !important;
 }

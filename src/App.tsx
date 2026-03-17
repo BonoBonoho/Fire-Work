@@ -16,6 +16,7 @@ import {
   PhoneCall
 } from 'lucide-react';
 import { generateFireManual } from './services/geminiService';
+import FireMap from './components/FireMap';
 
 // --- Types ---
 type Tab = 'home' | 'map' | 'report' | 'guide' | 'partners';
@@ -161,18 +162,8 @@ export default function App() {
               </div>
               
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 glass-card h-[500px] relative overflow-hidden flex items-center justify-center bg-slate-100">
-                  <div className="text-center space-y-4">
-                    <MapIcon size={48} className="mx-auto text-brand-navy/20" />
-                    <p className="text-brand-navy/40 font-medium">지도 API 연결 대기 중...</p>
-                    <div className="flex justify-center gap-2">
-                      {MOCK_INCIDENTS.map(inc => (
-                        <div key={inc.id} className="absolute" style={{ top: `${inc.lat % 100}%`, left: `${inc.lng % 100}%` }}>
-                          <Flame className="text-brand-orange animate-bounce" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                <div className="lg:col-span-2 glass-card h-[500px] relative overflow-hidden">
+                  <FireMap incidents={MOCK_INCIDENTS} />
                 </div>
                 
                 <div className="space-y-4 overflow-y-auto max-h-[500px]">
